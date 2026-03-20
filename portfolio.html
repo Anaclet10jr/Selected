@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<link rel="stylesheet" href="portfolio.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero" id="nav-name">Portfolio</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-admin-btn" onclick="openAdmin()">✦ Edit Portfolio</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow" id="hero-eyebrow">Available for hire</div>
+    <h1 class="hero-name" id="hero-name">Your <em>Name</em><br>Here</h1>
+    <p class="hero-role" id="hero-role">Creative professional crafting meaningful digital experiences. Based wherever the work takes me.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num" id="stat-years">0+</div>
+        <div class="stat-label">Years Exp.</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="stat-projects">0+</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="stat-clients">0+</div>
+        <div class="stat-label">Clients</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-wrap" id="hero-photo-wrap">
+      <div class="hero-photo-placeholder" id="hero-photo-placeholder" onclick="triggerProfilePhoto()">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Upload Photo</span>
+      </div>
+      <input type="file" id="profile-photo-input" accept="image/*" style="display:none" onchange="handleProfilePhoto(event)">
+    </div>
+  </div>
+  <button class="edit-profile-btn" onclick="openAdmin()">Edit Info</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-bio" id="about-bio">
+      <p>Hello! I'm a <strong>creative professional</strong> with a passion for turning complex problems into elegant solutions. Click <em>Edit Portfolio</em> above to update this bio with your own story.</p>
+      <p>My journey began with curiosity and grew into a craft. I believe great work lives at the intersection of purpose, beauty, and function — and I chase that intersection every single day.</p>
+    </div>
+    <div class="skills-list" id="skills-list"></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Selected Work</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid" id="projects-grid">
+    <div class="add-project-card" onclick="openProjectModal()">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      <span>Add Project</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Gallery</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="gallery-grid" id="gallery-grid">
+    <div class="gallery-item gallery-add" onclick="triggerGalleryUpload()">
+      <svg class="gallery-placeholder-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>Add Photo</span>
+    </div>
+    <input type="file" id="gallery-input" accept="image/*" multiple style="display:none" onchange="handleGalleryUpload(event)">
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Contact</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="contact-tagline">Let's build something <em>remarkable</em> together.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <span class="contact-icon">Email</span>
+        <span class="contact-val" id="contact-email">your@email.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">Phone</span>
+        <span class="contact-val" id="contact-phone">+1 000 000 0000</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">Location</span>
+        <span class="contact-val" id="contact-location">Your City, Country</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label class="form-label">Name</label>
+        <input class="form-input" type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" placeholder="Tell me about your project..."></textarea>
+      </div>
+      <button class="btn-primary" onclick="showToast('Message sent! (demo)')">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy" id="footer-copy">© 2025 · Built with care</span>
+  <div class="social-links">
+    <a href="#" class="social-link" id="social-github">GitHub</a>
+    <a href="#" class="social-link" id="social-linkedin">LinkedIn</a>
+    <a href="#" class="social-link" id="social-twitter">Twitter</a>
+  </div>
+</footer>
+
+<!-- ─── ADMIN MODAL ─── -->
+<div class="modal-overlay" id="admin-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAdmin()">×</button>
+    <div class="modal-title">Edit Portfolio</div>
+    <div class="modal-subtitle">✦ All changes save automatically</div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab('identity')">Identity</button>
+      <button class="modal-tab" onclick="switchTab('bio')">Bio & Skills</button>
+      <button class="modal-tab" onclick="switchTab('stats')">Stats</button>
+      <button class="modal-tab" onclick="switchTab('contact')">Contact</button>
+    </div>
+
+    <!-- IDENTITY TAB -->
+    <div class="tab-panel active" id="tab-identity">
+      <div class="modal-form">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" id="inp-name" placeholder="Your Name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tagline / Status</label>
+          <input class="form-input" id="inp-eyebrow" placeholder="e.g. Available for hire">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hero Description</label>
+          <textarea class="form-textarea" id="inp-role" style="min-height:80px" placeholder="Short intro line…"></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-save" onclick="saveIdentity()">Save Identity</button>
+        <button class="btn-cancel" onclick="closeAdmin()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- BIO TAB -->
+    <div class="tab-panel" id="tab-bio">
+      <div class="modal-form">
+        <div class="form-group">
+          <label class="form-label">About Bio (HTML allowed)</label>
+          <textarea class="form-textarea" id="inp-bio" style="min-height:120px" placeholder="<p>Tell your story...</p>"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Skills (one per line: Skill Name, 85)</label>
+          <textarea class="form-textarea" id="inp-skills" style="min-height:130px" placeholder="Design, 90&#10;Development, 75&#10;Photography, 80"></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-save" onclick="saveBio()">Save Bio & Skills</button>
+        <button class="btn-cancel" onclick="closeAdmin()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- STATS TAB -->
+    <div class="tab-panel" id="tab-stats">
+      <div class="modal-form">
+        <div class="form-group">
+          <label class="form-label">Years of Experience</label>
+          <input class="form-input" id="inp-years" type="text" placeholder="5+">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Projects Completed</label>
+          <input class="form-input" id="inp-projcount" type="text" placeholder="40+">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Happy Clients</label>
+          <input class="form-input" id="inp-clients" type="text" placeholder="20+">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-save" onclick="saveStats()">Save Stats</button>
+        <button class="btn-cancel" onclick="closeAdmin()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- CONTACT TAB -->
+    <div class="tab-panel" id="tab-contact">
+      <div class="modal-form">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" id="inp-email" type="email" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input class="form-input" id="inp-phone" placeholder="+1 000 000 0000">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Location</label>
+          <input class="form-input" id="inp-location" placeholder="City, Country">
+        </div>
+        <div class="form-group">
+          <label class="form-label">GitHub URL</label>
+          <input class="form-input" id="inp-github" placeholder="https://github.com/you">
+        </div>
+        <div class="form-group">
+          <label class="form-label">LinkedIn URL</label>
+          <input class="form-input" id="inp-linkedin" placeholder="https://linkedin.com/in/you">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Footer Name</label>
+          <input class="form-input" id="inp-footer" placeholder="© 2025 · Your Name">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-save" onclick="saveContact()">Save Contact</button>
+        <button class="btn-cancel" onclick="closeAdmin()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay" id="project-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeProjectModal()">×</button>
+    <div class="modal-title">Add Project</div>
+    <div class="modal-subtitle">✦ Share your work with the world</div>
+    <div class="modal-form">
+      <div class="form-group">
+        <label class="form-label">Project Title</label>
+        <input class="form-input" id="proj-title" placeholder="My Awesome Project">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category / Tag</label>
+        <input class="form-input" id="proj-tag" placeholder="Web Design, Branding, etc.">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-textarea" id="proj-desc" placeholder="Brief description of the project…"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Live URL (optional)</label>
+        <input class="form-input" id="proj-url" placeholder="https://example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Project Image</label>
+        <div class="upload-zone" onclick="document.getElementById('proj-img-input').click()">
+          <div class="upload-icon">🖼</div>
+          <div class="upload-text" id="proj-img-label">Click to upload image</div>
+          <input type="file" id="proj-img-input" accept="image/*" style="display:none" onchange="handleProjImg(event)">
+        </div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-save" onclick="addProject()">Add Project</button>
+      <button class="btn-cancel" onclick="closeProjectModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="portfolio.js">
+
+</script>
+</body>
+</html>
